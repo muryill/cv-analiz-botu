@@ -1,8 +1,8 @@
 # 📄 CV Analiz Botu
 
-Python ve **Google Gemini API** kullanarak PDF formatındaki CV'leri yapay zeka ile analiz eden bir araç. Hedef pozisyon belirterek özelleştirilmiş geri bildirim alabilirsin.
+Python ve **Groq API** kullanarak PDF formatındaki CV'leri yapay zeka ile analiz eden bir araç. Hedef pozisyon belirterek özelleştirilmiş geri bildirim alabilirsin.
 
-> 💚 **Tamamen ücretsiz** — Google AI Studio üzerinden kredi kartı gerekmeden API key alınır.
+> 💚 **Tamamen ücretsiz** — [console.groq.com](https://console.groq.com) üzerinden kredi kartı gerekmeden API key alınır.
 
 ## ✨ Özellikler
 
@@ -28,18 +28,19 @@ pip install -r requirements.txt
 
 # API anahtarını ayarla
 cp .env.example .env
-# .env dosyasını aç ve GEMINI_API_KEY değerini gir
+# .env dosyasını aç ve GROQ_API_KEY değerini gir
 ```
 
 ## 🔑 Ücretsiz API Anahtarı Alma
 
-1. [aistudio.google.com](https://aistudio.google.com) adresine git
-2. Google hesabınla giriş yap
-3. **"Get API key"** butonuna tıkla
-4. Oluşan key'i `.env` dosyasına yapıştır
+1. [console.groq.com](https://console.groq.com) adresine git
+2. Hesap oluştur veya giriş yap
+3. **"API Keys"** sekmesine tıkla
+4. **"Create API Key"** butonuna bas
+5. Oluşan key'i `.env` dosyasına yapıştır
 
 ```
-GEMINI_API_KEY=AIza...
+GROQ_API_KEY=gsk_...
 ```
 
 > ⚠️ `.env` dosyasını asla GitHub'a commit etme! `.gitignore` bunu zaten engelliyor.
@@ -93,8 +94,8 @@ python analyzer.py cv.pdf "Frontend Developer"
 
 ## 🛠️ Teknik Detaylar
 
-- **Model:** `gemini-2.0-flash` — Google'ın ücretsiz katmanda en iyi modeli
-- **PDF işleme:** Gemini'nin native File API'si (pytesseract gerekmez)
+- **Model:** `llama-3.3-70b-versatile` (veya tercih ettiğin Groq modeli)
+- **PDF işleme:** PyPDF2 veya pdfplumber ile metin çıkarma
 - **Çıktı formatı:** Yapılandırılmış JSON (programatik kullanım için uygun)
 
 ## 📁 Proje Yapısı
