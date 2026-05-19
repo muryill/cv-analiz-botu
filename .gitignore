@@ -1,0 +1,21 @@
+# API anahtarı - KESİNLİKLE commit etme!
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Çıktılar
+cv_raporu.json
+*.pdf
+
+# IDE
+.vscode/
+.idea/
+*.swp
